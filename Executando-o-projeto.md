@@ -21,5 +21,5 @@ docker run --name contacts-mssql --network contactmanager-network -e "ACCEPT_EUL
 ### Micro serviço
 
 ```
-docker run --name update-contact-ms --network contactmanager-network -p 8080:8080 gricardo10/update-contact-api:1.0.1
+docker run --name update-contact-api --network contactmanager-network -p 8080:8080 -e "ConnectionStrings__RabbitMq=amqp://contacts-rabbitmq:5672" gricardo10/update-contact-api:1.0.1
 ```
